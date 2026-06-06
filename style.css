@@ -1,0 +1,221 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #fff;
+}
+
+.game-container {
+    text-align: center;
+    padding: 20px;
+}
+
+h1 {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+    text-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+    background: linear-gradient(90deg, #00ff88, #00ccff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.info-bar {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-bottom: 10px;
+    font-size: 1.1rem;
+    font-weight: bold;
+}
+
+.info-bar > div {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 8px 16px;
+    border-radius: 8px;
+    backdrop-filter: blur(10px);
+}
+
+#gameCanvas {
+    border: 3px solid #444;
+    border-radius: 8px;
+    box-shadow: 0 0 30px rgba(0, 200, 255, 0.2);
+    background: #1a1a1a;
+    display: block;
+    margin: 0 auto;
+}
+
+.controls {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-top: 15px;
+}
+
+.control-group {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 10px 20px;
+    border-radius: 8px;
+}
+
+.control-group h3 {
+    font-size: 0.9rem;
+    margin-bottom: 5px;
+    color: #00ccff;
+}
+
+.control-group p {
+    font-size: 0.8rem;
+    color: #aaa;
+}
+
+.buttons {
+    margin-top: 15px;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+button {
+    padding: 10px 20px;
+    font-size: 1rem;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: bold;
+}
+
+#startBtn {
+    background: linear-gradient(135deg, #00c853, #00e676);
+    color: #000;
+}
+
+#startBtn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px rgba(0, 232, 118, 0.5);
+}
+
+#pauseBtn {
+    background: linear-gradient(135deg, #ff9100, #ffab40);
+    color: #000;
+}
+
+#pauseBtn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px rgba(255, 171, 64, 0.5);
+}
+
+#resetBtn {
+    background: linear-gradient(135deg, #ff1744, #ff5252);
+    color: #fff;
+}
+
+#resetBtn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px rgba(255, 82, 82, 0.5);
+}
+
+#soundBtn {
+    background: linear-gradient(135deg, #7c4dff, #b388ff);
+    color: #fff;
+}
+
+#soundBtn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px rgba(179, 136, 255, 0.5);
+}
+
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.85);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+}
+
+.overlay.hidden {
+    display: none;
+}
+
+.overlay-content {
+    background: linear-gradient(135deg, #1a1a2e, #16213e);
+    padding: 40px 60px;
+    border-radius: 16px;
+    text-align: center;
+    border: 2px solid rgba(0, 204, 255, 0.3);
+    box-shadow: 0 0 50px rgba(0, 200, 255, 0.2);
+}
+
+.overlay-content h2 {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    color: #00ccff;
+}
+
+.overlay-content p {
+    font-size: 1.2rem;
+    margin-bottom: 25px;
+    color: #aaa;
+}
+
+.mode-select {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+}
+
+.mode-select button {
+    padding: 15px 30px;
+    font-size: 1.1rem;
+}
+
+.mode-select button:first-child {
+    background: linear-gradient(135deg, #00c853, #00e676);
+    color: #000;
+}
+
+.mode-select button:last-child {
+    background: linear-gradient(135deg, #2962ff, #448aff);
+    color: #fff;
+}
+
+.mode-select button:hover {
+    transform: scale(1.08);
+}
+
+#restartBtn {
+    background: linear-gradient(135deg, #00c853, #00e676);
+    color: #000;
+    padding: 15px 40px;
+    font-size: 1.2rem;
+}
+
+#restartBtn:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 30px rgba(0, 232, 118, 0.5);
+}
+
+/* 特效动画 */
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+.pulse {
+    animation: pulse 0.5s ease;
+}

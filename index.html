@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>坦克大战 - Tank Battle</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <h1>🎮 坦克大战 Tank Battle</h1>
+        <div class="info-bar">
+            <div class="score">得分: <span id="score">0</span></div>
+            <div class="lives">❤️ <span id="lives">3</span></div>
+            <div class="level">关卡: <span id="level">1</span></div>
+            <div class="enemy-count">敌人: <span id="enemies">5</span></div>
+        </div>
+        <canvas id="gameCanvas" width="800" height="600"></canvas>
+        <div class="controls">
+            <div class="control-group">
+                <h3>玩家1 (绿色)</h3>
+                <p>WASD 移动 | J 射击</p>
+            </div>
+            <div class="control-group">
+                <h3>玩家2 (蓝色)</h3>
+                <p>方向键 移动 | 回车 射击</p>
+            </div>
+        </div>
+        <div class="buttons">
+            <button id="startBtn">▶️ 开始游戏</button>
+            <button id="pauseBtn">⏸️ 暂停</button>
+            <button id="resetBtn">🔄 重置</button>
+            <button id="soundBtn">🔊 音效</button>
+        </div>
+        <div id="gameOverScreen" class="overlay hidden">
+            <div class="overlay-content">
+                <h2 id="gameOverTitle">游戏结束</h2>
+                <p id="gameOverScore">最终得分: 0</p>
+                <button id="restartBtn">🔄 重新开始</button>
+            </div>
+        </div>
+        <div id="startScreen" class="overlay">
+            <div class="overlay-content">
+                <h2>🎮 坦克大战</h2>
+                <p>消灭所有敌方坦克，保护你的基地！</p>
+                <div class="mode-select">
+                    <button id="singlePlayerBtn">单人游戏</button>
+                    <button id="twoPlayerBtn">双人合作</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="game.js"></script>
+</body>
+</html>
